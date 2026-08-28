@@ -1,0 +1,19 @@
+[Unit]
+Description=Proteknas Festival 2026 Registration
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/proteknasfest26
+Environment=APP_PREFIX=/festival2026
+Environment=SESSION_COOKIE_SECURE=0
+Environment=SECRET_KEY=proteknas-fest-2026-prod-key
+Environment=VMS_API_KEY=proteknas-vms-2026
+# Set SESSION_COOKIE_SECURE=1 setelah reverse proxy HTTPS Hostinger aktif
+ExecStart=/root/proteknasfest26/venv/bin/python /root/proteknasfest26/app.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

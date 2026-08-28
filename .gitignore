@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.env.sync
+data/registrations.db
+data/*.json
+data/*.log
+static/uploads/
