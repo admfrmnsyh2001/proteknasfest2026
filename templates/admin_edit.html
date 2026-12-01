@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Edit Peserta — {{ p.nama_lengkap }}{% endblock %}
+{% block body_class %}page-admin{% endblock %}
+{% block content_class %} content-admin{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <p class="back-link"><a href="{{ url_for('admin_detail', participant_id=p.id) }}">← Kembali ke detail</a></p>
+
+  <div class="panel admin-edit-panel">
+    <h1>Edit Peserta</h1>
+    <p class="lede">
+      {% if p.jenis == 'member' %}
+      <span class="badge badge-member">Member</span>
+      {% else %}
+      <span class="badge badge-non">Non-Member</span>
+      {% endif %}
+      {{ p.nama_lengkap }}
+    </p>
+
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" class="form" id="reg-form">
+      {% if p.jenis == 'member' %}
+      <label>
+        DPD
+        <select name="dpd" required>
+          <option value="">— Pilih DPD —</option>
+          {% for code, label in dpd_options %}
+          <option value="{{ code }}"
+            {% if (form.get('dpd') if form else p.dpd) == code %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>
+        Nomor Member Proteknas
+        <input type="text" name="nomor_member" required
+          value="{{ form.get('nomor_member') if form else (p.nomor_member or '') }}">
+      </label>
+      {% endif %}
+
+      <label>
+        Nama Lengkap
+        <input type="text" name="nama_lengkap" required
+          value="{{ form.get('nama_lengkap') if form else p.nama_lengkap }}">
+      </label>
+      <label>
+        Toko / Perusahaan
+        <input type="text" name="perusahaan" required
+          value="{{ form.get('perusahaan') if form else (p.perusahaan or '') }}">
+      </label>
+      <label>
+        Alamat
+        <textarea name="alamat" rows="3" required>{{ form.get('alamat') if form else (p.alamat or '') }}</textarea>
+      </label>
+      <label>
+        Kota
+        <input type="text" name="kota" required
+          value="{{ form.get('kota') if form else (p.kota or '') }}">
+      </label>
+      <label>
+        Nomor HP / WhatsApp
+        <input type="tel" name="no_hp" required
+          value="{{ form.get('no_hp') if form else p.no_hp }}">
+      </label>
+      <label>
+        Email
+        <input type="email" name="email" required
+          value="{{ form.get('email') if form else p.email }}">
+      </label>
+
+      <fieldset>
+        <legend>Kehadiran</legend>
+        {% for opt in kehadiran_options %}
+        <label class="radio">
+          <input type="radio" name="kehadiran" value="{{ opt }}" required
+            {% if (form.get('kehadiran') if form else p.kehadiran) == opt %}checked{% endif %}>
+          {{ opt }}
+        </label>
+        {% endfor %}
+      </fieldset>
+
+      <fieldset>
+        <legend>Saya tertarik dengan teknologi</legend>
+        {% for opt in tech_options %}
+        <label class="check">
+          <input type="checkbox" name="teknologi[]" value="{{ opt }}" class="tech-cb"
+            {% if opt in tech_selected %}checked{% endif %}>
+          {{ opt }}
+        </label>
+        {% endfor %}
+        <label class="lainnya-field" id="lainnya-wrap">
+          Sebutkan lainnya
+          <input type="text" name="teknologi_lainnya" id="teknologi_lainnya"
+            value="{{ form.get('teknologi_lainnya') if form else (p.teknologi_lainnya or '') }}"
+            placeholder="Tuliskan teknologi lain">
+        </label>
+      </fieldset>
+
+      <div class="edit-photo-preview">
+        <p class="hint">Foto selfie saat ini</p>
+        {% if p.foto_selfie %}
+        <img src="{{ url_for('static', filename='uploads/' + p.foto_selfie) }}" alt="Foto saat ini">
+        {% endif %}
+      </div>
+
+      <label>
+        Ganti Foto Selfie (opsional)
+        <span class="hint">Kosongkan jika tidak ingin mengganti foto</span>
+        <input type="file" name="foto_selfie" accept="image/*">
+      </label>
+
+      <div class="detail-actions">
+        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+        <a class="btn btn-ghost" href="{{ url_for('admin_detail', participant_id=p.id) }}">Batal</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/form.js') }}"></script>
+{% endblock %}

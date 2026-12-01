@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Pilih Jenis Registrasi{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Registrasi Peserta</h1>
+  <p class="lede">Pilih status keanggotaan Anda.</p>
+  <div class="choice-grid">
+    <a class="choice-card" href="{{ url_for('register_member') }}">
+      <span class="choice-label">Member Proteknas</span>
+      <span class="choice-desc">Untuk anggota resmi Proteknas — data diisi otomatis dari database anggota.</span>
+    </a>
+    <a class="choice-card" href="{{ url_for('register_nonmember') }}">
+      <span class="choice-label">Non-Member Proteknas</span>
+      <span class="choice-desc">Untuk peserta umum / non-anggota Proteknas.</span>
+    </a>
+  </div>
+  <p class="back-link"><a href="{{ url_for('index') }}">← Kembali ke beranda</a></p>
+</section>
+{% endblock %}

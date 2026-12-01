@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Login Admin — Proteknas Festival 2026{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Login Admin</h1>
+  <p class="lede">Masuk untuk melihat dan mengekspor data peserta.</p>
+  {% if error %}
+  <div class="alert alert-error">{{ error }}</div>
+  {% endif %}
+  <form method="post" class="form" autocomplete="off">
+    <div class="autofill-trap" aria-hidden="true">
+      <input type="text" name="username_trap" tabindex="-1" autocomplete="username">
+      <input type="password" name="password_trap" tabindex="-1" autocomplete="current-password">
+    </div>
+    <label>
+      Email / Username
+      <input type="text" name="akses" required autofocus autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+    </label>
+    <label>
+      Password
+      <input type="password" name="kunci" required autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+    </label>
+    <button type="submit" class="btn btn-primary">Masuk</button>
+  </form>
+  <p class="back-link"><a href="{{ url_for('index') }}">← Kembali ke beranda</a></p>
+</section>
+{% endblock %}

@@ -7,3 +7,7 @@ data/registrations.db
 data/*.json
 data/*.log
 static/uploads/
+deploy/hostinger-backup/
+deploy/festival2026-hostinger-proxy.tar.gz
+*.xlsx
+banner festival2026.jpg

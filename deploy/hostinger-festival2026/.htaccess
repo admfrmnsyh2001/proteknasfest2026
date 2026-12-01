@@ -1,0 +1,15 @@
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /festival2026/
+
+    # Semua request (termasuk /login, /static/..., /admin) masuk ke proxy PHP
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# Izinkan method yang dipakai form
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>

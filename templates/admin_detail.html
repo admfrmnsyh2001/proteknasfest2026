@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Detail Peserta — {{ p.nama_lengkap }}{% endblock %}
+{% block body_class %}page-admin{% endblock %}
+{% block content_class %} content-admin{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <p class="back-link"><a href="{{ url_for('admin') }}">← Kembali ke daftar peserta</a></p>
+
+  <article class="detail-card">
+    <div class="detail-grid">
+      <div class="detail-photo">
+        {% if p.foto_selfie %}
+        <img src="{{ url_for('static', filename='uploads/' + p.foto_selfie) }}" alt="Foto selfie {{ p.nama_lengkap }}">
+        {% else %}
+        <div class="detail-photo-empty">Tidak ada foto</div>
+        {% endif %}
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-header">
+          <div>
+            <h1>{{ p.nama_lengkap }}</h1>
+            {% if p.jenis == 'member' %}
+            <span class="badge badge-member">Member</span>
+            {% else %}
+            <span class="badge badge-non">Non-Member</span>
+            {% endif %}
+          </div>
+          <div class="detail-actions">
+            <a class="btn btn-primary" href="{{ url_for('admin_edit', participant_id=p.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('admin_delete', participant_id=p.id) }}"
+                  onsubmit="return confirm('Hapus peserta {{ p.nama_lengkap }}? Tindakan ini tidak dapat dibatalkan.');">
+              <button type="submit" class="btn btn-danger">Hapus</button>
+            </form>
+          </div>
+        </div>
+
+        <dl class="detail-meta">
+          {% if p.jenis == 'member' %}
+          <div>
+            <dt>DPD</dt>
+            <dd>{{ p.dpd or '-' }}</dd>
+          </div>
+          <div>
+            <dt>Nomor Member</dt>
+            <dd>{{ p.nomor_member or '-' }}</dd>
+          </div>
+          {% endif %}
+          <div>
+            <dt>Toko / Perusahaan</dt>
+            <dd>{{ p.perusahaan or '-' }}</dd>
+          </div>
+          <div>
+            <dt>Alamat</dt>
+            <dd>{{ p.alamat or '-' }}</dd>
+          </div>
+          <div>
+            <dt>Kota</dt>
+            <dd>{{ p.kota or '-' }}</dd>
+          </div>
+          <div>
+            <dt>HP / WhatsApp</dt>
+            <dd><a href="tel:{{ p.no_hp }}">{{ p.no_hp }}</a></dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:{{ p.email }}">{{ p.email }}</a></dd>
+          </div>
+          <div>
+            <dt>Kehadiran</dt>
+            <dd>{{ p.kehadiran }}</dd>
+          </div>
+          <div>
+            <dt>Teknologi diminati</dt>
+            <dd>{{ p.teknologi|tech_label(p.teknologi_lainnya) }}</dd>
+          </div>
+          <div>
+            <dt>Waktu Registrasi</dt>
+            <dd>{{ p.created_at|jakarta_time }}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </article>
+</section>
+{% endblock %}

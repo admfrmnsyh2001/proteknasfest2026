@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#062a52">
+  <meta name="app-root" content="{{ app_root }}">
+  <title>{% block title %}Proteknas Festival 2026{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=20260817g">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <div class="page">
+    <header class="site-header">
+      <a href="{{ url_for('index') }}" class="banner-link">
+        <img src="{{ url_for('static', filename='banner.jpg') }}" alt="Proteknas Festival 2026" class="banner">
+      </a>
+    </header>
+
+    <main class="content{% block content_class %}{% endblock %}">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-stack">
+          {% for category, message in messages %}
+          <div class="alert {% if category == 'ok' %}alert-ok{% else %}alert-error{% endif %}">{{ message }}</div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      Proteknas &copy;2026 Powered by SIMPLO
+    </footer>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

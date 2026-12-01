@@ -1,0 +1,13 @@
+[Unit]
+Description=Sinkronisasi database anggota Proteknas untuk pendaftaran festival
+Documentation=file:/root/proteknasfest26/scripts/sync_members.py
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/root/proteknasfest26/scripts
+ExecStart=/root/proteknasfest26/venv/bin/python /root/proteknasfest26/scripts/sync_members.py
+# Hostinger sesekali lambat merespons; jangan menggantung sampai jadwal berikutnya.
+TimeoutStartSec=600

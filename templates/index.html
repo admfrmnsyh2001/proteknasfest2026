@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Proteknas Festival 2026 — Registrasi{% endblock %}
+{% block content %}
+<section class="hero-home">
+  <h1 class="brand-title">PROTEKNAS FESTIVAL 2026</h1>
+  <p class="lede">Registrasi kehadiran peserta resmi</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="{{ url_for('register_choice') }}">Registrasi Peserta</a>
+    <a class="btn btn-secondary" href="{{ url_for('login') }}">Login Admin</a>
+  </div>
+</section>
+{% endblock %}

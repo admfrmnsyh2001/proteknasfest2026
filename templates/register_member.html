@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Registrasi Member{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Registrasi Member Proteknas</h1>
+  <p class="lede">Pilih DPD dan isi nama lengkap, lalu klik Cari data. Semua field wajib diisi.</p>
+  {% if error %}
+  <div class="alert alert-error">{{ error }}</div>
+  {% endif %}
+  <div id="lookup-alert" class="alert alert-error" hidden></div>
+  <div id="lookup-ok" class="alert alert-ok" hidden>Data member ditemukan. Silakan lengkapi kehadiran, minat teknologi, dan foto selfie.</div>
+
+  <form method="post" enctype="multipart/form-data" class="form" id="reg-form">
+    <label>
+      DPD
+      <select name="dpd" id="dpd" required>
+        <option value="">— Pilih DPD —</option>
+        {% for code, label in dpd_options %}
+        <option value="{{ code }}" {% if form.get('dpd') == code %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>
+      Nama Lengkap
+      <input type="text" name="nama_lengkap" id="nama_lengkap" required value="{{ form.get('nama_lengkap','') }}">
+    </label>
+    <button type="button" class="btn btn-secondary" id="btn-cari">Cari data</button>
+
+    <label>
+      Nomor Member Proteknas
+      <input type="text" name="nomor_member" id="nomor_member" required readonly
+        value="{{ form.get('nomor_member','') }}" placeholder="Terisi otomatis setelah pencarian">
+    </label>
+    <label>
+      Toko / Perusahaan
+      <input type="text" name="perusahaan" id="perusahaan" required readonly
+        value="{{ form.get('perusahaan','') }}" placeholder="Terisi otomatis">
+    </label>
+    <label>
+      Alamat Usaha
+      <textarea name="alamat" id="alamat" rows="3" required placeholder="Terisi otomatis, dapat diedit">{{ form.get('alamat','') }}</textarea>
+    </label>
+    <label>
+      Kota
+      <input type="text" name="kota" id="kota" required readonly
+        value="{{ form.get('kota','') }}" placeholder="Terisi otomatis">
+    </label>
+    <label>
+      Nomor HP / WhatsApp
+      <input type="tel" name="no_hp" id="no_hp" required value="{{ form.get('no_hp','') }}" placeholder="Terisi otomatis, dapat diedit">
+    </label>
+    <label>
+      Email
+      <input type="email" name="email" id="email" required value="{{ form.get('email','') }}" placeholder="Terisi otomatis, dapat diedit">
+    </label>
+
+    <fieldset>
+      <legend>Kehadiran</legend>
+      {% for opt in kehadiran_options %}
+      <label class="radio">
+        <input type="radio" name="kehadiran" value="{{ opt }}" required
+          {% if form.get('kehadiran') == opt %}checked{% endif %}>
+        {{ opt }}
+      </label>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset>
+      <legend>Saya tertarik dengan teknologi</legend>
+      {% for opt in tech_options %}
+      <label class="check">
+        <input type="checkbox" name="teknologi[]" value="{{ opt }}" class="tech-cb"
+          {% if opt in tech_selected %}checked{% endif %}>
+        {{ opt }}
+      </label>
+      {% endfor %}
+      <label class="lainnya-field" id="lainnya-wrap">
+        Sebutkan lainnya
+        <input type="text" name="teknologi_lainnya" id="teknologi_lainnya"
+          value="{{ form.get('teknologi_lainnya','') }}" placeholder="Tuliskan teknologi lain">
+      </label>
+    </fieldset>
+
+    <label>
+      Foto Selfie
+      <span class="hint">Mohon diisi untuk auto check-in menggunakan teknologi Visitor Management berbasis Face Recognition</span>
+      <input type="file" name="foto_selfie" accept="image/*" capture="user" required>
+    </label>
+
+    <button type="submit" class="btn btn-primary" id="btn-submit">Submit</button>
+  </form>
+  <p class="back-link"><a href="{{ url_for('register_choice') }}">← Pilih jenis registrasi</a></p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/form.js') }}"></script>
+<script src="{{ url_for('static', filename='js/member-lookup.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,21 @@
+HOSTINGER TANPA MENU REVERSE PROXY
+==================================
+
+Pakai proxy PHP (disarankan).
+
+Folder siap upload:
+  /root/proteknasfest26/deploy/hostinger-festival2026/
+
+Isi:
+  index.php
+  .htaccess
+  README.txt
+
+Langkah singkat:
+1. Hapus Redirect /festival2026 di hPanel (jika ada).
+2. Upload folder festival2026 ke public_html/festival2026
+   (Laravel: public/festival2026).
+3. Buka https://proteknas.org/festival2026
+
+Detail: deploy/hostinger-festival2026/README.txt
+Zip: jalankan make-zip.sh di folder itu.

@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block title %}Admin — Data Peserta{% endblock %}
+{% block body_class %}page-admin{% endblock %}
+{% block content_class %} content-admin{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <div class="admin-bar">
+    <div>
+      <h1>Data Peserta</h1>
+      <p class="lede">
+        Login sebagai <strong>{{ user }}</strong>
+        · Menampilkan <strong>{{ participants|length }}</strong>
+        {% if filters.jenis or filters.dpd or filters.kehadiran %}
+        dari {{ total_all }}
+        {% endif %}
+        peserta
+      </p>
+    </div>
+    <div class="admin-actions">
+      <a class="btn btn-primary" href="{{ url_for('export_pdf', **export_args) }}">Export Data (PDF)</a>
+      <a class="btn btn-ghost" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+
+  {% if members_info.last_status == 'gagal' %}
+  <p class="alert alert-error">
+    Sinkronisasi database anggota gagal{% if members_info.last_attempt_at %} pada {{ members_info.last_attempt_at }}{% endif %}.
+    Pendaftaran tetap berjalan memakai data terakhir yang berhasil diambil.
+    {% if members_info.last_error %}<br><small>{{ members_info.last_error }}</small>{% endif %}
+  </p>
+  {% endif %}
+
+  <form class="admin-filters" method="get" action="{{ url_for('admin') }}">
+    <label>
+      Jenis
+      <select name="jenis">
+        <option value="">Semua jenis</option>
+        <option value="member" {% if filters.jenis == 'member' %}selected{% endif %}>Member</option>
+        <option value="non-member" {% if filters.jenis == 'non-member' %}selected{% endif %}>Non-Member</option>
+      </select>
+    </label>
+    <label>
+      DPD
+      <select name="dpd">
+        <option value="">Semua DPD</option>
+        {% for code, label in dpd_options %}
+        <option value="{{ code }}" {% if filters.dpd == code %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      Kehadiran
+      <select name="kehadiran">
+        <option value="">Semua kehadiran</option>
+        {% for opt in kehadiran_filter_options %}
+        <option value="{{ opt }}" {% if filters.kehadiran == opt %}selected{% endif %}>{{ opt }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <div class="admin-filter-actions">
+      <button type="submit" class="btn btn-primary">Terapkan Filter</button>
+      <a class="btn btn-ghost" href="{{ url_for('admin') }}">Reset</a>
+    </div>
+  </form>
+
+  {% if participants %}
+  <div class="admin-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Jenis</th>
+          <th>Nama</th>
+          <th>DPD / Perusahaan</th>
+          <th>Kota</th>
+          <th>HP/WA</th>
+          <th>Email</th>
+          <th>Kehadiran</th>
+          <th>Teknologi</th>
+          <th>Waktu Registrasi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in participants %}
+        <tr class="row-link" onclick="window.location='{{ url_for('admin_detail', participant_id=p.id) }}'" tabindex="0"
+            onkeydown="if(event.key==='Enter'){window.location='{{ url_for('admin_detail', participant_id=p.id) }}'}">
+          <td>{{ loop.index }}</td>
+          <td>
+            {% if p.jenis == 'member' %}
+            <span class="badge badge-member">Member</span>
+            {% else %}
+            <span class="badge badge-non">Non-Member</span>
+            {% endif %}
+          </td>
+          <td>
+            {{ p.nama_lengkap }}
+            {% if p.nomor_member %}<div class="muted">{{ p.nomor_member }}</div>{% endif %}
+          </td>
+          <td>{{ p.dpd if p.jenis == 'member' and p.dpd else (p.perusahaan or '-') }}</td>
+          <td>{{ p.kota or '-' }}</td>
+          <td>{{ p.no_hp }}</td>
+          <td>{{ p.email }}</td>
+          <td>{{ p.kehadiran }}</td>
+          <td class="tech-cell">{{ p.teknologi|tech_label(p.teknologi_lainnya) }}</td>
+          <td>{{ p.created_at|jakarta_time }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="participant-cards" aria-label="Daftar peserta">
+    {% for p in participants %}
+    <a class="p-card p-card-link" href="{{ url_for('admin_detail', participant_id=p.id) }}">
+      <div class="p-card-top">
+        <div>
+          <div class="p-card-name">{{ loop.index }}. {{ p.nama_lengkap }}</div>
+          {% if p.nomor_member %}<div class="muted">{{ p.nomor_member }}</div>{% endif %}
+        </div>
+        {% if p.jenis == 'member' %}
+        <span class="badge badge-member">Member</span>
+        {% else %}
+        <span class="badge badge-non">Non-Member</span>
+        {% endif %}
+      </div>
+      <dl class="p-card-meta">
+        <div>
+          <dt>DPD / Perusahaan</dt>
+          <dd>{{ p.dpd if p.jenis == 'member' and p.dpd else (p.perusahaan or '-') }}</dd>
+        </div>
+        <div>
+          <dt>Kota</dt>
+          <dd>{{ p.kota or '-' }}</dd>
+        </div>
+        <div>
+          <dt>HP / WhatsApp</dt>
+          <dd>{{ p.no_hp }}</dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd>{{ p.email }}</dd>
+        </div>
+        <div>
+          <dt>Kehadiran</dt>
+          <dd>{{ p.kehadiran }}</dd>
+        </div>
+        <div>
+          <dt>Teknologi</dt>
+          <dd>{{ p.teknologi|tech_label(p.teknologi_lainnya) }}</dd>
+        </div>
+        <div>
+          <dt>Waktu Registrasi</dt>
+          <dd>{{ p.created_at|jakarta_time }}</dd>
+        </div>
+      </dl>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    {% if filters.jenis or filters.dpd or filters.kehadiran %}
+    Tidak ada data peserta yang cocok dengan filter ini.
+    {% else %}
+    Belum ada data peserta terdaftar.
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

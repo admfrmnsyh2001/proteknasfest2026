@@ -1,0 +1,15 @@
+[Unit]
+Description=Jalankan sinkronisasi anggota Proteknas setiap 1 jam
+
+[Timer]
+# Setiap jam tepat (00 menit) WIB. Server memakai UTC, jadi zona waktunya
+# ditulis eksplisit supaya jadwalnya tetap sesuai jam Indonesia.
+OnCalendar=*-*-* *:00:00 Asia/Jakarta
+# Jadwal yang terlewat saat server mati dikejar setelah menyala kembali.
+Persistent=true
+# Sedikit acak supaya permintaan tidak selalu jatuh tepat di menit yang sama.
+RandomizedDelaySec=120
+Unit=proteknas-member-sync.service
+
+[Install]
+WantedBy=timers.target
